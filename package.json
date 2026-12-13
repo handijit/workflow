@@ -1,6 +1,6 @@
 {
   "name": "@handijitcom/workflow",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Status flows for Han Dijit desktop programs: states, transitions and stage sets layered from the owner's flow through a sector package to the user's own; checks on permissions, required fields, host requirements and @handijitcom/formula guards; external status codes; an append-only transition ledger on node:sqlite.",
   "author": "Ahmet ilhan <ahmetilhan.dev@gmail.com>",
   "license": "MIT",

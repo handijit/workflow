@@ -11,6 +11,8 @@ import type {
   Transaction,
 } from "@handijitcom/data/sqlite";
 
+import { WORKFLOW_TABLES } from "./tables";
+
 /** The module's short name (ORTAK §2): its tables are `workflow_…`, its version `workflow_schema`. */
 const NAME = "workflow";
 
@@ -134,8 +136,23 @@ const migrateWorkflowSchema = (
 const workflowSchemaVersion = (db: SqlConnection): number =>
   moduleSchemaVersion(db, NAME);
 
+/**
+ * The module as an engine's migration chain takes it (`@handijitcom/engine-kit`'s
+ * `defineEngineModule`, ORTAK §8): every engine declares it from here, so its name, layer, tables
+ * and steps never drift between engines. It references no other module's tables (`after` is
+ * empty).
+ */
+const WORKFLOW_MODULE = Object.freeze({
+  name: "workflow",
+  layer: "infrastructure",
+  tables: Object.freeze(Object.values(WORKFLOW_TABLES)),
+  steps: WORKFLOW_SCHEMA_STEPS,
+  after: Object.freeze([]),
+} as const);
+
 export type { MigrateWorkflowOptions };
 export {
+  WORKFLOW_MODULE,
   migrateWorkflowSchema,
   WORKFLOW_SCHEMA_SQL,
   WORKFLOW_SCHEMA_STEPS,

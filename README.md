@@ -192,6 +192,10 @@ workflow.history("ayse", {
 // → start (open), start (open → in_progress), close (in_progress → closed)
 ```
 
+For an engine's migration chain, `WORKFLOW_MODULE` (same entry) declares the module as
+`@handijitcom/engine-kit`'s `defineEngineModule` takes it: `workflow`, layer `infrastructure`, its
+tables and steps, nothing before it but `data` and `enginekit`.
+
 ## When to use it
 
 - A record moves through named states and the moves have rules: work orders, files and cases,

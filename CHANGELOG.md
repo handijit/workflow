@@ -6,6 +6,13 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
+### Added
+
+- `WORKFLOW_MODULE` from `/sqlite`: the module (`workflow`) for `@handijitcom/engine-kit`'s migration
+  chain, so an engine declares it without an adapter.
+
 ## [1.0.0] - 2026-12-12
 
 First release under the `@handijitcom` scope: previously `@handijit/workflow` 0.1.1, unpublished
@@ -46,5 +53,6 @@ refusals compared by their new code and reason); they differ nowhere but in the 
 
 - The `contract` script (`program-tools verify contract`) and the test report file it read.
 
-[Unreleased]: https://github.com/handijit/workflow/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/handijit/workflow/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/handijit/workflow/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/handijit/workflow/releases/tag/v1.0.0

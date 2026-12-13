@@ -47,6 +47,7 @@ const EXPECTED = {
     "workflowPermissionKeys",
   ],
   sqlite: [
+    "WORKFLOW_MODULE",
     "WORKFLOW_SCHEMA_SQL",
     "WORKFLOW_SCHEMA_STEPS",
     "WORKFLOW_SCHEMA_VERSION",
