@@ -501,7 +501,7 @@ may be taken (button order). The row keeps the source, the code and the event's 
 ```ts
 // data process / main
 const dispatch = createWorkflowDispatcher(workflow, {
-  readOnly: () => subscription.readOnly,
+  readOnly: () => !license.isWritable(),
 });
 serveServiceOverIpc({
   ipcMain,
@@ -516,7 +516,7 @@ const status = await client.status({ subjectType, subjectId });
 ```
 
 `start` and `applyExternal` are not on the bridge: only the data process calls them. A
-read-only program (an ended trial) refuses the writes and answers the reads.
+read-only program (a revoked, expired or released license) refuses the writes and answers the reads.
 
 ## Semantics
 
